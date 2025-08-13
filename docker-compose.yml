@@ -1,9 +1,10 @@
-version: "3.8"
+version: '3.8'
 
 services:
-  northwind_data_neo4j_etl:
-    build:
+  etl:
+    build: 
       context: .
-      dockerfile: ./ETL_pipelines/Dockerfile
-    env_file:
-      - .env
+      dockerfile: ETL_pipelines/Dockerfile
+    env_file: .env
+    volumes:
+      - ./data:/app/data:ro  # readonly mount

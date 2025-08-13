@@ -1,5 +1,3 @@
-version: "3.8"
-
 services:
   fastapi:
     build:
@@ -11,9 +9,7 @@ services:
       - "8000:8000"
     volumes:
       - type: bind
-        # local directory
         source: ./services/v1
-        # container directory
         target: /src/app
         read_only: true
     env_file: ./.env
